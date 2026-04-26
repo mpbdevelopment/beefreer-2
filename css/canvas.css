@@ -1,0 +1,154 @@
+/* Canvas (email body) styling - kept distinct from chrome */
+
+/* Rows */
+.bf-row {
+  position: relative;
+}
+.bf-row-outer { width: 100%; }
+.bf-row-inner { margin: 0 auto; }
+.bf-row-cols {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: stretch;
+}
+.bf-col {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bf-col-inner {
+  padding: var(--col-pad, 0);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 40px;
+}
+.bf-col-empty {
+  border: 2px dashed var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  margin: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+/* Selection outlines */
+.selectable {
+  position: relative;
+  outline: 1px dashed transparent;
+  outline-offset: -1px;
+  transition: outline-color .1s;
+}
+.selectable:hover:not(:has(.selectable:hover)) {
+  outline-color: rgba(29, 78, 216, .35);
+}
+.selectable.selected { outline: 2px solid var(--brand) !important; outline-offset: -2px; }
+.selectable.selected.row { outline-color: #1d4ed8 !important; }
+.selectable.selected.col { outline-color: #16a34a !important; }
+
+/* Block wrappers */
+.bf-block {
+  position: relative;
+}
+.bf-block + .bf-block { /* spacing handled per block via padding */ }
+
+/* Selection toolbar (per-element) */
+.elem-toolbar {
+  position: absolute; top: -22px; right: -2px;
+  background: var(--brand); color: #111827;
+  border-radius: 4px; gap: 0; padding: 2px;
+  box-shadow: var(--shadow-sm); z-index: 5;
+  font-size: 11px;
+  display: none;
+}
+.selectable.selected > .elem-toolbar,
+.selectable:hover:not(:has(.selectable:hover)) > .elem-toolbar {
+  display: flex;
+}
+.elem-toolbar.left { left: -2px; right: auto; }
+.elem-toolbar button {
+  background: transparent; border: 0; color: #111827; padding: 3px 6px; cursor: pointer; border-radius: 3px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.elem-toolbar button:hover { background: rgba(255,255,255,.4); }
+.elem-toolbar .label {
+  font-weight: 600; padding: 3px 6px; cursor: default;
+}
+.elem-toolbar svg { width: 12px; height: 12px; }
+
+/* Drop placeholder lines */
+.drop-line {
+  height: 0; position: relative;
+}
+
+/* Specific block types */
+.bf-text { word-wrap: break-word; overflow-wrap: break-word; }
+.bf-text [contenteditable="true"] { outline: none; }
+
+.bf-button-wrap { text-align: center; }
+.bf-button {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font-weight: 500;
+}
+.bf-button.full { display: block; width: 100%; text-align: center; }
+
+.bf-image { display: block; max-width: 100%; height: auto; }
+.bf-image-wrap { line-height: 0; }
+
+.bf-divider { border: 0; }
+.bf-divider-wrap { line-height: 0; }
+
+.bf-spacer { line-height: 0; font-size: 0; }
+
+.bf-html-raw { /* user content */ }
+
+.bf-social { display: flex; flex-wrap: wrap; gap: 8px; }
+.bf-social a { display: inline-flex; }
+.bf-social img { display: block; }
+
+.bf-menu { display: flex; flex-wrap: wrap; align-items: center; }
+.bf-menu a { text-decoration: none; }
+.bf-menu .sep { color: inherit; opacity: .5; }
+
+.bf-video-wrap { position: relative; display: inline-block; }
+.bf-video-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.bf-video-play svg { width: 48px; height: 48px; opacity: .9; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+
+.bf-icons { display: flex; flex-wrap: wrap; gap: 12px; }
+.bf-icons-item { text-align: center; }
+.bf-icons-item img { display: inline-block; }
+.bf-icons-item .lbl { display: block; margin-top: 4px; font-size: 12px; }
+
+/* Mobile preview */
+.canvas-frame.mobile { width: 375px !important; }
+.canvas-frame.mobile .bf-row-cols { flex-direction: column; }
+.canvas-frame.mobile .bf-col { width: 100% !important; flex: 1 0 100% !important; }
+
+/* Drag handles (only on hover/select) */
+.row-handle, .col-handle, .block-handle {
+  position: absolute;
+  background: #111827; color: #fff;
+  font-size: 11px; padding: 2px 6px;
+  border-radius: 3px;
+  pointer-events: auto;
+  opacity: 0; transition: opacity .15s;
+  z-index: 4;
+}
+.selectable.selected > .elem-toolbar { display: flex; }
+
+/* Empty placeholder used during DnD inside columns */
+.dnd-empty-target {
+  outline: 2px dashed var(--brand);
+  outline-offset: -2px;
+  background: rgba(255,180,0,.06);
+}
